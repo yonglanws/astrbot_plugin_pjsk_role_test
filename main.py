@@ -452,8 +452,12 @@ class PjskGuessPersonaPlugin(Star):
                 else:
                     user_avg[d] = 3.0
 
-            img_path = generate_result_image(
-                user_avg, top, ranked, self.plugin_dir,
+            img_path = await asyncio.to_thread(
+                generate_result_image,
+                user_avg,
+                top,
+                ranked,
+                self.plugin_dir,
             )
             chain = [
                 Comp.Plain("测试完成！这是你的结果："),
